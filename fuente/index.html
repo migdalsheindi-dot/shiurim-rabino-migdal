@@ -2314,7 +2314,7 @@
                         decoding="async"
                       />
                     )}
-                    <div className="min-w-0 flex flex-col items-start gap-3">
+                    <div className="min-w-0 flex flex-col items-start gap-2">
                       <p className="text-white/90 text-[15px] leading-snug line-clamp-3">{episodio.titulo}</p>
                       {botonDeShiur(episodio)}
                     </div>
@@ -5247,14 +5247,19 @@
       const claseGrilla = "grid grid-cols-2 md:grid-cols-3 lg:grid-cols-4 gap-3 sm:gap-4 md:gap-5";
       // Botón de reproducir suelto (lo usa el Tania Diario dentro de su tarjeta azul)
       const botonDeShiur = (shiur) => (
-        <BotonReproducir
-          shiur={shiur}
-          isActive={current && current.id === shiur.id}
-          isPlaying={isPlaying}
-          onPlay={handlePlay}
-          variante="gold"
-          textoPlay="Escuchar"
-        />
+        <div className="flex items-center">
+          <BotonFavorito shiur={shiur} titulo={tituloPrincipalDe(shiur)} claro compacto className="-ml-2" />
+          <BotonReproducir
+            shiur={shiur}
+            isActive={current && current.id === shiur.id}
+            isPlaying={isPlaying}
+            onPlay={handlePlay}
+            variante="gold"
+            textoPlay="Escuchar"
+            className="!px-3.5"
+          />
+          <BotonCompartir shiur={shiur} titulo={tituloPrincipalDe(shiur)} onShare={handleCompartir} claro compacto />
+        </div>
       );
       const filaDeShiur = (shiur) => (
         <ShiurFila
